@@ -1,10 +1,53 @@
+The deployed system's files are located under the `/opt/arpav-cline` directory on the production machine.
+
+The system is orchestrated via a combination of docker compose and systemd, whereby the first ensures 
+that all services of the system are correctly stopped/started when the machine reboots and the first
+ensures the correct start/stop of the docker daemon itself. 
+
+The docker compose file is located at `/opt/arpav-cline/compose.yaml`.
+
+
+## Controlling system operation
+
+In order to stop the system, use the following commands:
+
+```shell
+cd /opt/arpav-cline
+docker compose -f compose.yaml down
+```
+
+In order to start the system, use the following commands:
+
+```shell
+cd /opt/arpav-cline
+docker compose -f compose.yaml up --detach
+```
+
+
+## Configuring TLS certificates
+
+Configuration of TLS certificates should be made by:
+
+1. Modifying the system deployment configuration file
+
+    Edit the `opt/arpav-cline/prod-deployment.cfg` file. Look for the `[reverse_proxy]` section and proceed to change the following keys:
+
+    - tls_cert_path - Full path to the `.crt` file that has the TLS certificate to be used
+    - tls_cert_key_path - Full path to the `.key` file that has the TLS certificate key
+
+
+2. Redeploying the system. This is a matter of following the procedure shown below in the [subsequent deployments section](#subsequent-deployments).
+
+
+## Deployment of new versions of the system
+
 Deployment to production environment follows a semi-automated process and requires SSH access
 
 It uses a deployment script, coupled with a suitable configuration file, which takes care of most 
 deployment-related tasks. The script is located on the backend repo, at the `/deployments/deploy.py` relative path.
 
 
-## Overview
+### Overview
 
 Deployments work by using suitable `docker compose` configuration files. The workflow is automated by the deployment 
 script and consists of:
@@ -16,7 +59,7 @@ script and consists of:
 5. Updating translations and perform any database migrations
 
 
-## Initial production environment bootstrap
+### Initial production environment bootstrap
 
 In order to ensure a healthy deployment environment exists we need to perform some bootstrapping steps:
 
@@ -91,7 +134,7 @@ docker login ghcr.io
 ```
 
 
-## Deployment preparation
+### Deployment preparation
 
 In order for a deployment to be possible we need to perform some preparations:
 
@@ -218,7 +261,7 @@ as mentioned in the previous section:
 | webapp | env_uvicorn_log_config_file | local path to the uvicorn log configuration | /opt/arpav-cline/prod-log-config.yaml |
 
 
-## Deploy the system
+### Deploy the system
 
 After having gone through the steps mentioned in the previous sections, performing an actual deployment is simple:
 just execute the deployment script, passing it the correct configuration file and the `--confirm` flag:
@@ -228,7 +271,7 @@ cd ${DEPLOYMENT_ROOT}
 python3 deploy.py --config-file prod-deployment.cfg --confirm
 ```
 
-## Prepare the application
+### Prepare the application
 
 After deployment you may need to
 
@@ -257,7 +300,7 @@ After deployment you may need to
     ```
 
 
-## Subsequent deployments
+### Subsequent deployments
 
 After the first deployment, subsequent deployments to production are simpler:
 
