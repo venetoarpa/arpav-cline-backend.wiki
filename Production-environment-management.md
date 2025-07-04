@@ -13,14 +13,14 @@ In order to stop the system, use the following commands:
 
 ```shell
 cd /opt/arpav-cline
-docker compose -f compose.yaml down
+docker compose -f compose.yaml stop
 ```
 
 In order to start the system, use the following commands:
 
 ```shell
 cd /opt/arpav-cline
-docker compose -f compose.yaml up --detach
+docker compose -f compose.yaml start
 ```
 
 
