@@ -304,12 +304,22 @@ After deployment you may need to
 
 After the first deployment, subsequent deployments to production are simpler:
 
-1. Create a git tag of the backend and frontend versions to be deployed and let the repository CI workflows build the respective docker image(s) and publish them in the github container repo
+1. Access the production environment and adjust the contents of the `prod-deployment.cfg` file - this needs at least the versions of the backend and frontend which are to be deployed
 
-2. Access the production environment and adjust the contents of the `prod-deployment.cfg` file - this needs at least the versions of the backend and frontend which are to be deployed
-
-3. Run the deployment script:
+2. Run the deployment script:
 
     ```shell
     python3 deploy.py --config-file prod-deployment.cfg --confirm
     ```
+
+> [!NOTE]
+>
+> Making new releases of the system backend and/or frontend components is not in scope for the current guide, 
+> but in short, in order to be deployable, a new release must be packaged up as a docker image and published in a public docker 
+> registry - this is a current software-development practice.
+>  
+> The `venetoarpa/arpav-cline-{backend|frontend}` repositories have some automation in place to automatically build and publish 
+> these images. 
+>
+> This is however a type of task that should be made by software developers when performing bug fixing or working on new features.
+> This is not something needed in order to manage the operation state of the system.
