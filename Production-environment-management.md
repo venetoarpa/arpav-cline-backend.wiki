@@ -7,6 +7,47 @@ ensures the correct start/stop of the docker daemon itself.
 The docker compose file is located at `/opt/arpav-cline/compose.yaml`.
 
 
+## Inspecting system services
+
+The system is composed of the following docker services:
+
+- `reverse-proxy` - a traefik instance which serves as a network proxy 
+- `frontend` - the frontend javascript application
+- `webapp` - the backend python application
+- `db` - a postgresql database that stores backend-related state 
+- `martin` - a vector tile server
+- `prefect-server` - a backend-related component that is responsible for scheduling and triggering periodic tasks
+- `prefect-static-worker` - a backend-related component that performs the work of periodically refreshing observation-related data
+- `prefect-db` - a postgresql database for the `prefect-server` component
+- `tolgee-app` - a frontend-related application that deals with translation of the GUI
+- `tolgee-db` - a postgresql database for the `tolgee-app` component
+
+these can be inspected by running docker-related commands:
+
+- `docker ps` - to get an overview of
+- `docker inspect arpav-cline-<service-name>-1` - to get details about running containers for each service
+
+
+## Inspecting log files
+
+Log files can be inspected by either using the `docker logs` command or using `journalctl`. For example, to check the logs of the `webapp` service:
+
+```shell
+# either use docker logs
+docker logs -f arpav-cline-webapp-1
+
+# or the standard journalctl
+journalctl -f CONTAINER_NAME=arpav-cline-webapp-1
+```
+
+> [!WARNING]
+> #### Modifying log levels
+>
+> The `webapp` service, which is the main backend service, allows controlling the logging level in order to get more output - **note that this is not recommended**, as it will have an impact on the performance of the system. In order to do so you may:
+> 1. Modify the `/opt/arpav-cline/ production-log-config.yml` file replacing `level: INFO` with `level: DEBUG` in the appropriate logger in the `loggers` section
+> 2. Stop and then start the stack again, as shown in the following section
+
+
 ## Controlling system operation
 
 In order to stop the system, use the following commands:
