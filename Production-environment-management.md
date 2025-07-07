@@ -24,7 +24,7 @@ The system is composed of the following docker services:
 
 these can be inspected by running docker-related commands:
 
-- `docker ps` - to get an overview of
+- `docker ps` - to get an overview of all running services
 - `docker inspect arpav-cline-<service-name>-1` - to get details about running containers for each service
 
 
