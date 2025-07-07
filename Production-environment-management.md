@@ -359,8 +359,8 @@ After the first deployment, subsequent deployments to production are simpler:
 > but in short, in order to be deployable, a new release must be packaged up as a docker image and published in a public docker 
 > registry - this is a current software-development practice.
 >  
-> The `venetoarpa/arpav-cline-{backend|frontend}` repositories have some automation in place to automatically build and publish 
-> these images. 
+> The `geobeyond/arpav-cline-{backend|frontend}` repositories have some automation in place to automatically build and publish 
+> these images. This automation has been turned off for the `venetoarpa/arpav-cline-{backend|frontend}` repositories as it would require some additional configuration of repository secrets in order to work. Setting this up is not a hard task, but is still something which would only be done in the context of new development work on the project.
 >
 > This is however a type of task that should be made by software developers when performing bug fixing or working on new features.
 > This is not something needed in order to manage the operation state of the system.
