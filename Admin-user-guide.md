@@ -770,4 +770,3 @@ integrated [tolgee](https://tolgee.io) instance, which is part of the system. Th
 * If you have permissions, you can mark the translation as **"Revised "**.
 * You can add comments for clarification or discussion with other translators
 
-Translated with DeepL.com (free version)
