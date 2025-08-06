@@ -728,4 +728,46 @@ integrated [tolgee](https://tolgee.io) instance, which is part of the system. Th
 > Access credentials to the tolgee UI section would have been made available to all relevant parties. If not, please
 > request access
 
-TODO - Add tolgee instructions
+### **1. Access to the platform**
+
+* Visit the site: [https://clima-tolgee.arpa.veneto.it/](https://clima-tolgee.arpa.veneto.it)
+* Log in with your credentials
+* Select the reference project from the dashboard (there should only be CLINE
+
+---
+
+### **2. Language selection**
+
+* Each project can include several languages
+* Select the target language you wish to work with (e.g. French, Spanish)
+
+---
+
+
+### **3. Translation using integrated tools**
+
+* Click on a translation field to edit it
+* Tolgee can provide suggestions from:
+
+  * Machine translation (e.g. DeepL, Google Translate)
+  * Translation memory (re-use of previous translations)
+  * Glossaries or context (if configured)
+* You can accept a suggestion or edit manually
+
+---
+
+### **4. Additional functionalities**
+
+* **"Auto-translate all "**: automatically fills in all untranslated fields with automatic translation
+* **Context view**: if available, screenshots or examples are shown to aid understanding
+* **Search and Filter**: quickly locate specific keys or untranslated content
+
+---
+
+### **5. Saving and Reviewing**
+
+* Click **"Save "** after entering a translation
+* If you have permissions, you can mark the translation as **"Revised "**.
+* You can add comments for clarification or discussion with other translators
+
+Translated with DeepL.com (free version)
