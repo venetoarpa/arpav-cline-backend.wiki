@@ -731,42 +731,62 @@ integrated [tolgee](https://tolgee.io) instance, which is part of the system. Th
 ### **1. Access to the platform**
 
 * Visit the site: [https://clima-tolgee.arpa.veneto.it/](https://clima-tolgee.arpa.veneto.it)
-* Log in with your credentials
-* Select the reference project from the dashboard (there should only be CLINE
+* Log in with your credentials.
+* Select the relevant project from the dashboard (in our case “arpav”).
+<img width="1085" height="395" alt="image" src="https://github.com/user-attachments/assets/e44abe5c-98d6-458e-9bb9-3039914ca1ac" />
+
 
 ---
 
-### **2. Language selection**
+### **2. Choice of language**
+<img width="1315" height="775" alt="image" src="https://github.com/user-attachments/assets/3e132017-8c12-4efe-9c81-bfc4aa33decf" />
 
-* Each project can include several languages
-* Select the target language you wish to work with (e.g. French, Spanish)
+* Each project can include multiple languages.
+* Select the target language you wish to work on (English or Italian).
 
 ---
 
 
-### **3. Translation using integrated tools**
+### **3. Translation using built-in tools**
 
-* Click on a translation field to edit it
+* Click on a translation field to edit it.
 * Tolgee can provide suggestions from:
 
-  * Machine translation (e.g. DeepL, Google Translate)
-  * Translation memory (re-use of previous translations)
-  * Glossaries or context (if configured)
+  * Machine translation (e.g., DeepL, Google Translate).
+  * Translation memory (reuse of previous translations).
+  * Glossaries or context (if configured).
 * You can accept a suggestion or edit manually
 
 ---
 
-### **4. Additional functionalities**
+### **4. Additional features**
 
-* **"Auto-translate all "**: automatically fills in all untranslated fields with automatic translation
-* **Context view**: if available, screenshots or examples are shown to aid understanding
-* **Search and Filter**: quickly locate specific keys or untranslated content
+* **“Auto-translate all ”**: automatically fills in all untranslated fields with automatic translation.
+* **Context view**: if available, screenshots or usage examples are shown to aid understanding.
+* **Search and filters**: to quickly locate specific keys or untranslated content
 
 ---
 
-### **5. Saving and Reviewing**
+### **5. Saving and revising**
 
-* Click **"Save "** after entering a translation
+* Click **"Save "** after entering a translation.
 * If you have permissions, you can mark the translation as **"Revised "**.
-* You can add comments for clarification or discussion with other translators
+* You can add comments for clarification or discussion with other translators.
+
+---
+
+### **6. Deploy**
+
+For deployment to production, as the url clima-tolgee is behind VPN it is necessary to replace the files in the deployment. 
+* Export translation files
+<img width="254" height="572" alt="image" src="https://github.com/user-attachments/assets/2ef63467-2c9f-4193-a925-5b32714f486d" />
+
+* Click Export
+<img width="657" height="392" alt="image" src="https://github.com/user-attachments/assets/ae546bf2-6a4c-458f-802b-31792eb6b281" />
+
+* The resulting file is a zipper file with two files en.json and en.json.
+  * en.json should be saved in src\locales\en\translation.json.
+  * en.json should be saved in src\locales\ir\translation.json
+
+With these changes made, the deployment can be restarted and the system is updated with the correct translations.
 
