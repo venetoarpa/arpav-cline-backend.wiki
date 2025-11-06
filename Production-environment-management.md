@@ -295,9 +295,9 @@ as mentioned in the previous section:
 | tolgee_db | user | username of user that connects to the tolgee db | tolgee |
 | webapp | env_admin_user_password | password for the user that is able to access the admin section | |
 | webapp | env_admin_user_username | username for the user that is able to access the admin section | admin |
-| webapp | env_cors_origins | comma-separated list of allowed CORS origins | https://cline.arpav.it |
+| webapp | env_cors_origins | comma-separated list of allowed CORS origins | https://clima.arpa.veneto.it |
 | webapp | env_num_uvicorn_worker_processes | how many worker processes should the uvicorn server use | 4 |
-| webapp | env_public_url | public URL of the system | https://cline.arpav.it |
+| webapp | env_public_url | public URL of the system | https://clima.arpa.veneto.it |
 | webapp | env_session_secret_key | secret key used in sessions | |
 | webapp | env_thredds_server_base_url | base URL of the THREDDS server | https://thredds.arpa.veneto.it/thredds |
 | webapp | env_uvicorn_log_config_file | local path to the uvicorn log configuration | /opt/arpav-cline/prod-log-config.yaml |
