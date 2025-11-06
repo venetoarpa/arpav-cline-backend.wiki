@@ -73,11 +73,12 @@ Configuration of TLS certificates should be made by:
 
     Edit the `opt/arpav-cline/prod-deployment.cfg` file. Look for the `[reverse_proxy]` section and proceed to change the following keys:
 
-    - tls_cert_path - Full path to the `.crt` file that has the TLS certificate to be used
+    - tls_cert_path - Full path to the `.crt` file that has the TLS certificate to be used (be careful, it needs the `bundle.crt` aka `chained.crt`)
     - tls_cert_key_path - Full path to the `.key` file that has the TLS certificate key
 
+2. Copy (and overwrite) also into the directory /etc/ssl/private/ the `.key` file that has the TLS certificate key.
 
-2. Redeploying the system. This is a matter of following the procedure shown below in the [subsequent deployments section](#subsequent-deployments).
+3. Redeploying the system. This is a matter of following the procedure shown below in the [subsequent deployments section](#subsequent-deployments).
 
 
 ## Deployment of new versions of the system
