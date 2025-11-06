@@ -288,7 +288,7 @@ as mentioned in the previous section:
 | reverse_proxy | traefik_users_file_path | local path to traefik basicauth users file. This contains users that can access the prefect UI section | /opt/arpav-cline/basicauth-users.txt |
 | tolgee_app | env_tolgee_authentication_initial_password | initial password for the tolgee user | |
 | tolgee_app | env_tolgee_authentication_jwt_secret | JWT secret key for auth-related tasks | |
-| tolgee_app | env_tolgee_frontend_url | public URL of the tolgee service | https://tolgee.cline.arpav.it |
+| tolgee_app | env_tolgee_frontend_url | public URL of the tolgee service | https://clima-tolgee.arpa.veneto.it |
 | tolgee_app | image_tag | tag name of the `tolgee/tolgee` image to use | v3.71.4 |
 | tolgee_db | name | name of the tolgee db | tolgee |
 | tolgee_db | password | password of the tolgee db. Choose something hard to guess and keep it secret. |  |
@@ -299,7 +299,7 @@ as mentioned in the previous section:
 | webapp | env_num_uvicorn_worker_processes | how many worker processes should the uvicorn server use | 4 |
 | webapp | env_public_url | public URL of the system | https://cline.arpav.it |
 | webapp | env_session_secret_key | secret key used in sessions | |
-| webapp | env_thredds_server_base_url | base URL of the THREDDS server | https://thredds.arpav.it/thredds |
+| webapp | env_thredds_server_base_url | base URL of the THREDDS server | https://thredds.arpa.veneto.it/thredds |
 | webapp | env_uvicorn_log_config_file | local path to the uvicorn log configuration | /opt/arpav-cline/prod-log-config.yaml |
 
 
